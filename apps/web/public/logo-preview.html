@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KoboFlow Logo Showcase</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #06060a 0%, #1b1f24 100%);
+      color: #ffffff;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    h1 {
+      font-size: 48px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00d4b8 0%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    
+    .subtitle {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 18px;
+      margin-bottom: 60px;
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+    
+    .logo-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(0, 212, 184, 0.2);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      transition: all 0.3s ease;
+    }
+    
+    .logo-card:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(0, 212, 184, 0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0, 212, 184, 0.2);
+    }
+    
+    .logo-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+      width: 100%;
+    }
+    
+    .logo-card h2 {
+      color: #00d4b8;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    
+    .logo-card p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 14px;
+      text-align: center;
+      line-height: 1.6;
+    }
+    
+    .specs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    .spec-badge {
+      background: rgba(0, 212, 184, 0.1);
+      color: #00d4b8;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .horizontal-showcase {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(0, 212, 184, 0.2);
+      border-radius: 16px;
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 60px;
+    }
+    
+    .feature-list {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(0, 212, 184, 0.2);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    
+    .feature-list h2 {
+      color: #00d4b8;
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    
+    .feature-list ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .feature-list li {
+      color: rgba(255, 255, 255, 0.8);
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: start;
+      gap: 12px;
+    }
+    
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .feature-list li::before {
+      content: "✓";
+      color: #00d4b8;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    
+    .color-palette {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    
+    .color-swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .color-box {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .color-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 600;
+    }
+    
+    .dark-bg {
+      background: #06060a;
+      padding: 32px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+    
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 32px;
+      }
+      
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .horizontal-showcase {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 KoboFlow Logo Showcase</h1>
+    <p class="subtitle">Beautiful, animated SVG logos for the micropayments platform</p>
+    
+    <!-- Horizontal Logo -->
+    <div class="horizontal-showcase">
+      <img src="/logo-horizontal.svg" alt="KoboFlow Horizontal Logo" style="max-width: 100%; height: auto;">
+    </div>
+    
+    <!-- Logo Grid -->
+    <div class="grid">
+      <!-- Primary Animated Logo -->
+      <div class="logo-card">
+        <h2>Primary Logo</h2>
+        <div class="logo-wrapper">
+          <img src="/logo.svg" alt="KoboFlow Logo" width="120" height="120">
+        </div>
+        <p>Main animated logo with flowing particles, gradient animations, and glowing effects. Perfect for navigation and high-visibility placements.</p>
+        <div class="specs">
+          <span class="spec-badge">48×48px</span>
+          <span class="spec-badge">Animated</span>
+          <span class="spec-badge">~4KB</span>
+        </div>
+      </div>
+      
+      <!-- Simple Logo -->
+      <div class="logo-card">
+        <h2>Simple Logo</h2>
+        <div class="logo-wrapper">
+          <img src="/logo-simple.svg" alt="KoboFlow Simple Logo" width="120" height="120">
+        </div>
+        <p>Static version without animations. Ideal for performance-critical contexts, print materials, and email signatures.</p>
+        <div class="specs">
+          <span class="spec-badge">48×48px</span>
+          <span class="spec-badge">Static</span>
+          <span class="spec-badge">~2KB</span>
+        </div>
+      </div>
+      
+      <!-- Large Logo -->
+      <div class="logo-card">
+        <h2>Large Hero Logo</h2>
+        <div class="logo-wrapper">
+          <img src="/logo-large.svg" alt="KoboFlow Large Logo" width="160" height="160">
+        </div>
+        <p>Enhanced version with more particles and stronger effects. Perfect for hero sections, splash screens, and marketing materials.</p>
+        <div class="specs">
+          <span class="spec-badge">120×120px</span>
+          <span class="spec-badge">Animated</span>
+          <span class="spec-badge">~6KB</span>
+        </div>
+      </div>
+      
+      <!-- Favicon -->
+      <div class="logo-card">
+        <h2>Favicon</h2>
+        <div class="logo-wrapper">
+          <img src="/favicon.svg" alt="KoboFlow Favicon" width="80" height="80">
+        </div>
+        <p>Optimized for browser tabs and small icons. Features rounded corners and simplified details for clarity at tiny sizes.</p>
+        <div class="specs">
+          <span class="spec-badge">32×32px</span>
+          <span class="spec-badge">Static</span>
+          <span class="spec-badge">~1.5KB</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Features Section -->
+    <div class="feature-list">
+      <h2>✨ Logo Features</h2>
+      <ul>
+        <li><strong>Streaming Concept:</strong> Flowing particles represent continuous per-second micropayments</li>
+        <li><strong>Modern Gradients:</strong> Electric teal to cyan gradient matches the KoboFlow brand identity</li>
+        <li><strong>Smooth Animations:</strong> Subtle, professional animations that don't distract</li>
+        <li><strong>Scalable Vector:</strong> SVG format ensures crisp rendering at any size</li>
+        <li><strong>Performance Optimized:</strong> Small file sizes for fast loading</li>
+        <li><strong>Accessible:</strong> High contrast meets WCAG AA standards</li>
+        <li><strong>Versatile:</strong> Multiple variants for different use cases</li>
+        <li><strong>Dark Mode Ready:</strong> Designed specifically for dark backgrounds</li>
+      </ul>
+    </div>
+    
+    <!-- Color Palette -->
+    <div class="feature-list" style="margin-top: 32px;">
+      <h2>🎨 Color Palette</h2>
+      <div class="color-palette">
+        <div class="color-swatch">
+          <div class="color-box" style="background: linear-gradient(135deg, #00d4b8 0%, #06b6d4 100%);"></div>
+          <span class="color-label">Primary Gradient</span>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background: #00d4b8;"></div>
+          <span class="color-label">#00d4b8</span>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background: #06b6d4;"></div>
+          <span class="color-label">#06b6d4</span>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background: #22d3ee;"></div>
+          <span class="color-label">#22d3ee</span>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background: #7c5cff;"></div>
+          <span class="color-label">#7c5cff</span>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background: #06060a;"></div>
+          <span class="color-label">#06060a</span>
+        </div>
+      </div>
+      
+      <!-- Logo on different backgrounds -->
+      <div class="dark-bg">
+        <h3 style="color: #00d4b8; margin-bottom: 20px;">On Dark Background</h3>
+        <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
+          <img src="/logo.svg" alt="Logo" width="60" height="60">
+          <img src="/logo.svg" alt="Logo" width="80" height="80">
+          <img src="/logo.svg" alt="Logo" width="100" height="100">
+        </div>
+      </div>
+    </div>
+    
+    <!-- Documentation Link -->
+    <div class="feature-list" style="margin-top: 32px; text-align: center;">
+      <h2>📖 Documentation</h2>
+      <p style="color: rgba(255, 255, 255, 0.8); margin: 16px 0;">
+        For complete usage guidelines, technical specifications, and integration examples, 
+        see <strong style="color: #00d4b8;">LOGO-README.md</strong>
+      </p>
+      <p style="color: rgba(255, 255, 255, 0.6); font-size: 14px;">
+        All logos are production-ready and optimized for web, mobile, and print use.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
+
+

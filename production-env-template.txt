@@ -1,0 +1,19 @@
+# Production Environment Template
+# Copy this to your deployment platform
+
+# Frontend Environment Variables (for Vercel/Netlify/Railway)
+NEXT_PUBLIC_RELAYER_URL=https://your-relayer-domain.com
+NEXT_PUBLIC_RELAYER_API_KEY=your-relayer-api-key
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+NEXT_PUBLIC_STORACHA_TOKEN=your-storacha-token
+NEXT_PUBLIC_PINATA_API_KEY=your-pinata-api-key
+NEXT_PUBLIC_PINATA_SECRET_KEY=your-pinata-secret
+
+# Backend Environment Variables (for Railway/Render)
+RELAYER_PORT=3001
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+REDIS_URL=your-redis-url
+RELAYER_API_KEY=your-relayer-api-key
+CHAIN_ID=11142220

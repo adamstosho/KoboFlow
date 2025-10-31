@@ -1,0 +1,232 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Gradient Definitions -->
+  <defs>
+    <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d4b8;stop-opacity:1">
+        <animate attributeName="stop-color" 
+          values="#00d4b8; #00f0d8; #00d4b8" 
+          dur="3s" 
+          repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1">
+        <animate attributeName="stop-color" 
+          values="#06b6d4; #22d3ee; #06b6d4" 
+          dur="3s" 
+          repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7c5cff;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#00d4b8;stop-opacity:0.6"/>
+    </linearGradient>
+    
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="strongGlow">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background with layered circles -->
+  <circle cx="60" cy="60" r="58" fill="url(#primaryGradient)" opacity="0.05"/>
+  <circle cx="60" cy="60" r="50" fill="url(#primaryGradient)" opacity="0.08">
+    <animate attributeName="r" 
+      values="50; 52; 50" 
+      dur="3s" 
+      repeatCount="indefinite"/>
+    <animate attributeName="opacity" 
+      values="0.08; 0.12; 0.08" 
+      dur="3s" 
+      repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Main K letter - scaled up -->
+  <!-- Vertical stem -->
+  <path d="M35 25 L35 95" 
+    stroke="url(#primaryGradient)" 
+    stroke-width="8" 
+    stroke-linecap="round"
+    filter="url(#strongGlow)">
+    <animate attributeName="stroke-dasharray" 
+      values="0 70; 70 0" 
+      dur="2s" 
+      fill="freeze"/>
+  </path>
+  
+  <!-- Upper diagonal arm -->
+  <path d="M35 60 Q55 40, 85 25" 
+    stroke="url(#primaryGradient)" 
+    stroke-width="8" 
+    stroke-linecap="round"
+    fill="none"
+    filter="url(#strongGlow)">
+    <animate attributeName="stroke-dasharray" 
+      values="0 75; 75 0" 
+      dur="2s" 
+      begin="0.3s"
+      fill="freeze"/>
+  </path>
+  
+  <!-- Lower diagonal arm -->
+  <path d="M35 60 Q55 80, 85 95" 
+    stroke="url(#primaryGradient)" 
+    stroke-width="8" 
+    stroke-linecap="round"
+    fill="none"
+    filter="url(#strongGlow)">
+    <animate attributeName="stroke-dasharray" 
+      values="0 75; 75 0" 
+      dur="2s" 
+      begin="0.3s"
+      fill="freeze"/>
+  </path>
+  
+  <!-- Flowing particles - larger and more numerous -->
+  <!-- Main vertical flow -->
+  <circle cx="35" cy="35" r="3" fill="#00d4b8" filter="url(#glow)">
+    <animate attributeName="cy" 
+      values="35; 95; 35" 
+      dur="3s" 
+      repeatCount="indefinite"/>
+    <animate attributeName="opacity" 
+      values="1; 0.3; 1" 
+      dur="3s" 
+      repeatCount="indefinite"/>
+  </circle>
+  
+  <circle cx="35" cy="55" r="2.5" fill="#06b6d4" filter="url(#glow)">
+    <animate attributeName="cy" 
+      values="55; 95; 55" 
+      dur="3.5s" 
+      begin="0.5s"
+      repeatCount="indefinite"/>
+    <animate attributeName="opacity" 
+      values="1; 0.3; 1" 
+      dur="3.5s" 
+      begin="0.5s"
+      repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Upper arm flow -->
+  <circle cx="45" cy="48" r="2.5" fill="#22d3ee" filter="url(#glow)">
+    <animateMotion 
+      dur="2.5s" 
+      repeatCount="indefinite"
+      path="M 0 0 Q 20 -15, 40 -23"/>
+    <animate attributeName="opacity" 
+      values="0.8; 0.3; 0.8" 
+      dur="2.5s" 
+      repeatCount="indefinite"/>
+  </circle>
+  
+  <circle cx="55" cy="40" r="2" fill="#00d4b8" filter="url(#glow)">
+    <animateMotion 
+      dur="2s" 
+      begin="0.5s"
+      repeatCount="indefinite"
+      path="M 0 0 Q 15 -10, 30 -15"/>
+    <animate attributeName="opacity" 
+      values="0.8; 0.3; 0.8" 
+      dur="2s" 
+      begin="0.5s"
+      repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Lower arm flow -->
+  <circle cx="45" cy="72" r="2.5" fill="#06b6d4" filter="url(#glow)">
+    <animateMotion 
+      dur="2.5s" 
+      repeatCount="indefinite"
+      path="M 0 0 Q 20 15, 40 23"/>
+    <animate attributeName="opacity" 
+      values="0.8; 0.3; 0.8" 
+      dur="2.5s" 
+      repeatCount="indefinite"/>
+  </circle>
+  
+  <circle cx="55" cy="80" r="2" fill="#22d3ee" filter="url(#glow)">
+    <animateMotion 
+      dur="2s" 
+      begin="0.5s"
+      repeatCount="indefinite"
+      path="M 0 0 Q 15 10, 30 15"/>
+    <animate attributeName="opacity" 
+      values="0.8; 0.3; 0.8" 
+      dur="2s" 
+      begin="0.5s"
+      repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Accent endpoint circles -->
+  <g opacity="0.7">
+    <circle cx="83" cy="28" r="4" fill="url(#accentGradient)" filter="url(#glow)">
+      <animate attributeName="r" 
+        values="4; 6; 4" 
+        dur="1.5s" 
+        repeatCount="indefinite"/>
+      <animate attributeName="opacity" 
+        values="0.7; 1; 0.7" 
+        dur="1.5s" 
+        repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="83" cy="92" r="4" fill="url(#accentGradient)" filter="url(#glow)">
+      <animate attributeName="r" 
+        values="4; 6; 4" 
+        dur="1.5s" 
+        begin="0.75s"
+        repeatCount="indefinite"/>
+      <animate attributeName="opacity" 
+        values="0.7; 1; 0.7" 
+        dur="1.5s" 
+        begin="0.75s"
+        repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- Multiple rotating rings for depth -->
+  <circle cx="60" cy="60" r="48" 
+    stroke="url(#primaryGradient)" 
+    stroke-width="1" 
+    fill="none" 
+    opacity="0.2"
+    stroke-dasharray="6 12">
+    <animateTransform
+      attributeName="transform"
+      attributeType="XML"
+      type="rotate"
+      from="0 60 60"
+      to="360 60 60"
+      dur="20s"
+      repeatCount="indefinite"/>
+  </circle>
+  
+  <circle cx="60" cy="60" r="42" 
+    stroke="url(#accentGradient)" 
+    stroke-width="0.5" 
+    fill="none" 
+    opacity="0.15"
+    stroke-dasharray="4 8">
+    <animateTransform
+      attributeName="transform"
+      attributeType="XML"
+      type="rotate"
+      from="360 60 60"
+      to="0 60 60"
+      dur="25s"
+      repeatCount="indefinite"/>
+  </circle>
+</svg>
+
+

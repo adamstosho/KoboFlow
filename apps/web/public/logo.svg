@@ -1,0 +1,171 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Gradient Definitions -->
+  <defs>
+    <!-- Main gradient for the logo -->
+    <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d4b8;stop-opacity:1">
+        <animate attributeName="stop-color" 
+          values="#00d4b8; #00f0d8; #00d4b8" 
+          dur="3s" 
+          repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1">
+        <animate attributeName="stop-color" 
+          values="#06b6d4; #22d3ee; #06b6d4" 
+          dur="3s" 
+          repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    
+    <!-- Accent gradient -->
+    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7c5cff;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#00d4b8;stop-opacity:0.6"/>
+    </linearGradient>
+    
+    <!-- Glow filter -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background circle with subtle pulse -->
+  <circle cx="24" cy="24" r="22" fill="url(#primaryGradient)" opacity="0.1">
+    <animate attributeName="r" 
+      values="22; 23; 22" 
+      dur="2s" 
+      repeatCount="indefinite"/>
+    <animate attributeName="opacity" 
+      values="0.1; 0.15; 0.1" 
+      dur="2s" 
+      repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Main K letter formed by flowing streams -->
+  <!-- Vertical stem -->
+  <path d="M14 10 L14 38" 
+    stroke="url(#primaryGradient)" 
+    stroke-width="3.5" 
+    stroke-linecap="round"
+    filter="url(#glow)">
+    <animate attributeName="stroke-dasharray" 
+      values="0 28; 28 0" 
+      dur="2s" 
+      fill="freeze"/>
+  </path>
+  
+  <!-- Upper diagonal arm with flow -->
+  <path d="M14 24 Q24 18, 34 10" 
+    stroke="url(#primaryGradient)" 
+    stroke-width="3.5" 
+    stroke-linecap="round"
+    fill="none"
+    filter="url(#glow)">
+    <animate attributeName="stroke-dasharray" 
+      values="0 30; 30 0" 
+      dur="2s" 
+      begin="0.3s"
+      fill="freeze"/>
+  </path>
+  
+  <!-- Lower diagonal arm with flow -->
+  <path d="M14 24 Q24 30, 34 38" 
+    stroke="url(#primaryGradient)" 
+    stroke-width="3.5" 
+    stroke-linecap="round"
+    fill="none"
+    filter="url(#glow)">
+    <animate attributeName="stroke-dasharray" 
+      values="0 30; 30 0" 
+      dur="2s" 
+      begin="0.3s"
+      fill="freeze"/>
+  </path>
+  
+  <!-- Flowing dots/droplets animation - representing streaming payments -->
+  <!-- Droplet 1 -->
+  <circle cx="14" cy="15" r="1.5" fill="#00d4b8">
+    <animate attributeName="cy" 
+      values="15; 38; 15" 
+      dur="3s" 
+      repeatCount="indefinite"/>
+    <animate attributeName="opacity" 
+      values="1; 0.3; 1" 
+      dur="3s" 
+      repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Droplet 2 -->
+  <circle cx="20" cy="20" r="1.2" fill="#06b6d4">
+    <animateMotion 
+      dur="2.5s" 
+      repeatCount="indefinite"
+      path="M 0 0 Q 7 5, 14 18"/>
+    <animate attributeName="opacity" 
+      values="0.8; 0.3; 0.8" 
+      dur="2.5s" 
+      repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Droplet 3 -->
+  <circle cx="20" cy="28" r="1.2" fill="#22d3ee">
+    <animateMotion 
+      dur="2.5s" 
+      repeatCount="indefinite"
+      path="M 0 0 Q 7 5, 14 18"/>
+    <animate attributeName="opacity" 
+      values="0.8; 0.3; 0.8" 
+      dur="2.5s" 
+      repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Accent circles representing continuous flow -->
+  <g opacity="0.6">
+    <circle cx="32" cy="12" r="2" fill="url(#accentGradient)">
+      <animate attributeName="r" 
+        values="2; 3; 2" 
+        dur="1.5s" 
+        repeatCount="indefinite"/>
+      <animate attributeName="opacity" 
+        values="0.6; 0.9; 0.6" 
+        dur="1.5s" 
+        repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="32" cy="36" r="2" fill="url(#accentGradient)">
+      <animate attributeName="r" 
+        values="2; 3; 2" 
+        dur="1.5s" 
+        begin="0.75s"
+        repeatCount="indefinite"/>
+      <animate attributeName="opacity" 
+        values="0.6; 0.9; 0.6" 
+        dur="1.5s" 
+        begin="0.75s"
+        repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- Subtle outer ring rotation -->
+  <circle cx="24" cy="24" r="20" 
+    stroke="url(#primaryGradient)" 
+    stroke-width="0.5" 
+    fill="none" 
+    opacity="0.3"
+    stroke-dasharray="4 8">
+    <animateTransform
+      attributeName="transform"
+      attributeType="XML"
+      type="rotate"
+      from="0 24 24"
+      to="360 24 24"
+      dur="20s"
+      repeatCount="indefinite"/>
+  </circle>
+</svg>
+
+

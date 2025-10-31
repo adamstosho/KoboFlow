@@ -1,15 +1,18 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import './globals.css';
 
 import { Navbar } from '@/components/navbar';
-import { WalletProvider } from "@/components/wallet-provider"
-
-const inter = Inter({ subsets: ['latin'] });
+import { HealthBanner } from '@/components/HealthBanner';
+import { WalletProvider } from "@/components/wallet-provider";
+import { ProfileProvider } from "@/contexts/ProfileContext";
 
 export const metadata: Metadata = {
-  title: 'KoboFlow',
-  description: 'A new Celo blockchain project',
+  title: 'KoboFlow - Micropayments Made Simple',
+  description: 'Stream payments per-second to merchants and creators. No fees, instant settlement, powered by Celo blockchain.',
+  icons: {
+    icon: '/favicon.svg',
+    apple: '/logo-large.svg',
+  },
 };
 
 export default function RootLayout({
@@ -18,15 +21,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="en" className="dark">
+      <body className="font-sans">
         {/* Navbar is included on all pages */}
-        <div className="relative flex min-h-screen flex-col">
+        <div className="relative flex min-h-screen flex-col bg-bg-900">
           <WalletProvider>
-            <Navbar />
-            <main className="flex-1">
-              {children}
-            </main>
+            <ProfileProvider>
+              <Navbar />
+              <HealthBanner />
+              <main className="flex-1">
+                {children}
+              </main>
+            </ProfileProvider>
           </WalletProvider>
         </div>
       </body>

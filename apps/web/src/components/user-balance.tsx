@@ -2,15 +2,13 @@
 
 import { useAccount, useBalance } from "wagmi";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getContractAddresses } from "@/lib/contracts";
 
-const cUSD_ADDRESS = "0x765de816845861e75a25fca122bb6898b8b1282a";
-const USDC_ADDRESS = "0xcebA9300f2b948710d2653dD7B07f33A8B32118C";
-const USDT_ADDRESS = "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e";
-
-function BalanceDisplay({ address, token, symbol }: { address: `0x${string}`, token?: `0x${string}`, symbol: string }) {
+function BalanceDisplay({ address, token, symbol, chainId }: { address: `0x${string}`, token?: `0x${string}`, symbol: string, chainId: number }) {
   const { data, isLoading } = useBalance({
     address,
     token,
+    chainId,
   });
 
   return (
@@ -24,11 +22,14 @@ function BalanceDisplay({ address, token, symbol }: { address: `0x${string}`, to
 }
 
 export function UserBalance() {
-  const { address, isConnected } = useAccount();
+  const { address, isConnected, chain } = useAccount();
 
   if (!isConnected || !address) {
     return null;
   }
+
+  const chainId = chain?.id || 11142220;
+  const contracts = getContractAddresses(chainId);
 
   return (
     <Card className="w-full max-w-md mx-auto mb-8">
@@ -38,10 +39,8 @@ export function UserBalance() {
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2 pt-2 border-t">
-          <BalanceDisplay address={address} symbol="CELO" token={undefined} />
-          <BalanceDisplay address={address} token={cUSD_ADDRESS} symbol="cUSD" />
-          <BalanceDisplay address={address} token={USDC_ADDRESS} symbol="USDC" />
-          <BalanceDisplay address={address} token={USDT_ADDRESS} symbol="USDT" />
+          <BalanceDisplay address={address} symbol="CELO" chainId={chainId} />
+          <BalanceDisplay address={address} token={contracts.cUSD} symbol="cUSD" chainId={chainId} />
         </div>
       </CardContent>
     </Card>
